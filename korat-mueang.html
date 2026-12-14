@@ -688,12 +688,10 @@ function getFavMeta(){
 }
 
 function notifyFavoritesUpdated(ids, meta){
-  window.dispatchEvent(new CustomEvent("travelgo:favorites-updated",{detail:{ids,meta}}));
-  if(typeof window.updateFloatingFav==="function"){
-    window.updateFloatingFav(ids,meta);
-  }else if(typeof window.renderFloatingFav==="function"){
-    window.renderFloatingFav(ids,meta);
+  if(window.TravelGoFav&&typeof window.TravelGoFav.refreshBadge==="function"){
+    window.TravelGoFav.refreshBadge(true);
   }
+  window.dispatchEvent(new CustomEvent("travelgo:favorites-updated",{detail:{ids,meta}}));
 }
 
 function toggleFavorite(place){
@@ -814,6 +812,9 @@ function applyFilters(){
 
 window.addEventListener("storage",e=>{
   if(e.key===FAVORITES_KEY||e.key===FAVORITES_META_KEY){
+    if(window.TravelGoFav&&typeof window.TravelGoFav.refreshBadge==="function"){
+      window.TravelGoFav.refreshBadge(true);
+    }
     applyFilters();
   }
 });
