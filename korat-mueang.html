@@ -136,7 +136,7 @@ header.top-bar{
 .cat-pill:hover{background:rgba(255,226,154,0.22);transform:translateY(-1px)}
 .cat-pill.active{background:linear-gradient(135deg,#ffd966,#f5ae1c);color:var(--dark);border-color:#ffe29a;font-weight:700;box-shadow:0 4px 12px rgba(245,174,28,0.35)}
 
-main{max-width:1080px;margin:0 auto;padding:32px 6% 76px}
+main{max-width:1080px;margin:0 auto;padding:32px 6% 92px}
 .top-actions{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:22px}
 .back-korat{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--dark);background:white;border:1.5px solid #d7e7dc;padding:8px 16px;border-radius:12px;font-size:13.5px;font-weight:600;transition:.2s;box-shadow:0 2px 8px #163b2908}
 .back-korat:hover{border-color:var(--green);color:var(--green);background:var(--light)}
@@ -310,6 +310,142 @@ main{max-width:1080px;margin:0 auto;padding:32px 6% 76px}
 }
 .reset-btn:hover{filter:brightness(1.08)}
 
+/* FLOATING FAVORITE BUTTON & PANEL */
+.floating-fav-btn{
+  position:fixed;
+  right:20px;
+  bottom:22px;
+  height:52px;
+  padding:0 18px 0 15px;
+  border-radius:999px;
+  border:2px solid #ffffff;
+  background:linear-gradient(135deg,#ffd859,#f5ae1c);
+  color:#163b29;
+  font-size:14px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  cursor:pointer;
+  box-shadow:0 10px 24px rgba(22,59,41,0.28),0 4px 12px rgba(245,174,28,0.45);
+  z-index:1100;
+  transition:.22s ease;
+}
+.floating-fav-btn:hover{
+  transform:translateY(-3px) scale(1.03);
+}
+.floating-fav-star{
+  font-size:20px;
+  line-height:1;
+  color:#ffffff;
+  text-shadow:0 1px 3px rgba(122,81,0,0.45);
+}
+.floating-fav-badge{
+  min-width:22px;
+  height:22px;
+  padding:0 6px;
+  border-radius:999px;
+  background:#163b29;
+  color:#ffe29a;
+  font-size:12px;
+  font-weight:700;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.fav-drawer{
+  position:fixed;
+  right:20px;
+  bottom:84px;
+  width:min(350px,calc(100vw - 32px));
+  max-height:70vh;
+  background:#ffffff;
+  border:1.5px solid #d5e7da;
+  border-radius:20px;
+  box-shadow:0 18px 40px rgba(22,59,41,0.24);
+  z-index:1100;
+  display:none;
+  flex-direction:column;
+  overflow:hidden;
+}
+.fav-drawer.open{display:flex}
+.fav-drawer-head{
+  background:linear-gradient(110deg,#174d34,#246b45);
+  color:#ffffff;
+  padding:13px 16px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  font-size:14px;
+  font-weight:600;
+}
+.fav-drawer-close{
+  border:0;
+  background:rgba(255,255,255,0.18);
+  color:#ffffff;
+  width:28px;
+  height:28px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:14px;
+  line-height:1;
+}
+.fav-drawer-body{
+  padding:12px;
+  overflow-y:auto;
+  display:flex;
+  flex-direction:column;
+  gap:8px;
+}
+.fav-empty{
+  text-align:center;
+  padding:22px 12px;
+  color:#607567;
+  font-size:13px;
+  line-height:1.6;
+}
+.fav-item{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  padding:10px 12px;
+  border-radius:12px;
+  background:#f6fbf7;
+  border:1px solid #dcebe0;
+}
+.fav-item-link{
+  text-decoration:none;
+  color:var(--dark);
+  flex:1;
+  min-width:0;
+}
+.fav-item-title{
+  font-size:13.5px;
+  font-weight:600;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.fav-item-sub{
+  font-size:11.5px;
+  color:#5f7466;
+}
+.fav-remove-btn{
+  border:0;
+  background:#fff0d4;
+  color:#8a5600;
+  width:28px;
+  height:28px;
+  border-radius:8px;
+  cursor:pointer;
+  font-size:13px;
+  flex-shrink:0;
+}
+.fav-remove-btn:hover{background:#ffe0a3}
+
 footer{
   background:
     radial-gradient(circle at 15% 20%,#ffffff12,transparent 30%),
@@ -330,12 +466,12 @@ footer{
   .menu{right:4%;top:54px}
   .page-hero{padding:36px 5% 32px}
   .place-grid{grid-template-columns:1fr;gap:14px}
+  .floating-fav-btn{right:14px;bottom:16px;height:48px;padding:0 15px 0 13px}
+  .fav-drawer{right:14px;bottom:74px}
 }
 </style>
 </head>
 <body>
-
-<script src="floating-fav.js"></script>
 
 <header class="top-bar">
   <a href="korat.html" class="back-link">
@@ -396,6 +532,20 @@ footer{
   </div>
   <div class="place-grid" id="placeGrid"></div>
 </main>
+
+<aside class="fav-drawer" id="favDrawer" aria-label="รายการโปรดที่บันทึกไว้">
+  <div class="fav-drawer-head">
+    <span>★ รายการโปรดของฉัน</span>
+    <button type="button" class="fav-drawer-close" aria-label="ปิดรายการโปรด" onclick="toggleFavDrawer(false)">✕</button>
+  </div>
+  <div class="fav-drawer-body" id="favDrawerBody"></div>
+</aside>
+
+<button type="button" class="floating-fav-btn" id="floatingFavBtn" aria-label="เปิดรายการโปรด" aria-expanded="false" onclick="toggleFavDrawer()">
+  <span class="floating-fav-star">★</span>
+  <span>รายการโปรด</span>
+  <span class="floating-fav-badge" id="floatingFavCount">0</span>
+</button>
 
 <footer><p>TRAVEL GO | ท่องเที่ยวภาคตะวันออกเฉียงเหนือ</p></footer>
 
@@ -646,10 +796,31 @@ let currentTambon="all";
 let currentCategory="all";
 
 const menuToggle=document.getElementById("menuToggle"),mainMenu=document.getElementById("mainMenu");
+const favDrawer=document.getElementById("favDrawer");
+const floatingFavBtn=document.getElementById("floatingFavBtn");
+
 function toggleMenu(){const isOpen=mainMenu.classList.toggle("show");menuToggle.classList.toggle("active",isOpen);menuToggle.setAttribute("aria-expanded",isOpen);menuToggle.setAttribute("aria-label",isOpen?"ปิดเมนู":"เปิดเมนู")}
 function closeMenu(){mainMenu.classList.remove("show");menuToggle.classList.remove("active");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","เปิดเมนู")}
-document.addEventListener("click",e=>{if(!mainMenu.contains(e.target)&&!menuToggle.contains(e.target))closeMenu()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+
+function toggleFavDrawer(forceState){
+  const isOpen=typeof forceState==="boolean"?forceState:!favDrawer.classList.contains("open");
+  favDrawer.classList.toggle("open",isOpen);
+  if(floatingFavBtn)floatingFavBtn.setAttribute("aria-expanded",String(isOpen));
+  if(isOpen)renderFavDrawer();
+}
+
+document.addEventListener("click",e=>{
+  if(!mainMenu.contains(e.target)&&!menuToggle.contains(e.target))closeMenu();
+  if(favDrawer.classList.contains("open")&&!favDrawer.contains(e.target)&&!floatingFavBtn.contains(e.target)){
+    toggleFavDrawer(false);
+  }
+});
+document.addEventListener("keydown",e=>{
+  if(e.key==="Escape"){
+    closeMenu();
+    toggleFavDrawer(false);
+  }
+});
 
 function handleImgError(imgEl){
   const base=imgEl.dataset.base;
@@ -687,13 +858,76 @@ function getFavMeta(){
   }catch(e){return{}}
 }
 
-function notifyFavoritesUpdated(ids, meta){
-  window.dispatchEvent(new CustomEvent("travelgo:favorites-updated",{detail:{ids,meta}}));
-  if(typeof window.updateFloatingFav==="function"){
-    window.updateFloatingFav(ids,meta);
-  }else if(typeof window.renderFloatingFav==="function"){
-    window.renderFloatingFav(ids,meta);
+function updateFloatingFavUI(ids, meta){
+  const countEl=document.getElementById("floatingFavCount");
+  if(countEl)countEl.textContent=String(ids.length);
+  if(favDrawer.classList.contains("open"))renderFavDrawer(ids, meta);
+}
+
+function renderFavDrawer(idsArg, metaArg){
+  const body=document.getElementById("favDrawerBody");
+  if(!body)return;
+  const ids=idsArg||getFavIds();
+  const meta=metaArg||getFavMeta();
+
+  if(!ids.length){
+    body.innerHTML='<div class="fav-empty">ยังไม่มีสถานที่ในรายการโปรด<br>กดปุ่ม ★ บนการ์ดสถานที่เพื่อเก็บไว้ดูภายหลังได้เลยครับ</div>';
+    return;
   }
+
+  body.innerHTML="";
+  ids.forEach(id=>{
+    const found=placesMueang.find(p=>p.id===id);
+    const info=meta[id]||{
+      id,
+      title:found?found.name:id,
+      district:found?found.tambon:"อำเภอเมืองนครราชสีมา",
+      href:found?found.page:"#"
+    };
+
+    const row=document.createElement("div");
+    row.className="fav-item";
+
+    const link=document.createElement("a");
+    link.className="fav-item-link";
+    link.href=info.href||"#";
+
+    const titleDiv=document.createElement("div");
+    titleDiv.className="fav-item-title";
+    titleDiv.textContent=info.title||id;
+
+    const subDiv=document.createElement("div");
+    subDiv.className="fav-item-sub";
+    subDiv.textContent=info.district||"อำเภอเมืองนครราชสีมา";
+
+    link.appendChild(titleDiv);
+    link.appendChild(subDiv);
+
+    const delBtn=document.createElement("button");
+    delBtn.type="button";
+    delBtn.className="fav-remove-btn";
+    delBtn.title="นำออกจากรายการโปรด";
+    delBtn.setAttribute("aria-label","นำออกจากรายการโปรด");
+    delBtn.textContent="✕";
+    delBtn.addEventListener("click",e=>{
+      e.stopPropagation();
+      removeFavoriteById(id);
+    });
+
+    row.appendChild(link);
+    row.appendChild(delBtn);
+    body.appendChild(row);
+  });
+}
+
+function removeFavoriteById(id){
+  const ids=getFavIds().filter(item=>item!==id);
+  const meta=getFavMeta();
+  delete meta[id];
+  localStorage.setItem(FAVORITES_KEY,JSON.stringify(ids));
+  localStorage.setItem(FAVORITES_META_KEY,JSON.stringify(meta));
+  updateFloatingFavUI(ids,meta);
+  applyFilters();
 }
 
 function toggleFavorite(place){
@@ -716,7 +950,7 @@ function toggleFavorite(place){
   }
   localStorage.setItem(FAVORITES_KEY,JSON.stringify(ids));
   localStorage.setItem(FAVORITES_META_KEY,JSON.stringify(meta));
-  notifyFavoritesUpdated(ids,meta);
+  updateFloatingFavUI(ids,meta);
   applyFilters();
 }
 
@@ -814,9 +1048,12 @@ function applyFilters(){
 
 window.addEventListener("storage",e=>{
   if(e.key===FAVORITES_KEY||e.key===FAVORITES_META_KEY){
+    updateFloatingFavUI(getFavIds(),getFavMeta());
     applyFilters();
   }
 });
+
+updateFloatingFavUI(getFavIds(),getFavMeta());
 applyFilters();
 </script>
 </body>
