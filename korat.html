@@ -276,6 +276,24 @@ footer{
   overflow:hidden;
 }
 
+/* FLOATING FAVORITES */
+.floating-fav-wrap{position:fixed;right:22px;bottom:28px;z-index:999;touch-action:none;user-select:none}
+.floating-fav-btn{position:relative;width:62px;height:62px;border-radius:50%;border:2px solid #ffe07d;background:linear-gradient(135deg,#f8be24,#e3930b);color:white;font-size:28px;display:flex;align-items:center;justify-content:center;cursor:grab;box-shadow:0 10px 24px #183d2b3b,0 0 0 4px #f8be242e;transition:transform .2s}
+.floating-fav-btn.pop{animation:popBadge .3s ease}
+@keyframes popBadge{0%{transform:scale(1)}50%{transform:scale(1.16)}100%{transform:scale(1)}}
+.fav-badge{position:absolute;top:-4px;right:-4px;min-width:24px;height:24px;padding:0 6px;border-radius:999px;background:#e53935;color:white;border:2px solid white;font-size:12px;font-weight:700;display:inline-flex;align-items:center;justify-content:center}
+
+.confirm-backdrop{position:fixed;inset:0;background:#0e241866;backdrop-filter:blur(2px);z-index:1100;display:none;align-items:center;justify-content:center;padding:18px}
+.confirm-backdrop.show{display:flex}
+.confirm-box{width:min(360px,100%);background:white;border:1px solid #cce3d1;border-radius:20px;padding:24px 22px;text-align:center;box-shadow:0 18px 40px #102b1c40;color:#1f3d2b}
+.confirm-icon{width:52px;height:52px;margin:0 auto 12px;border-radius:50%;background:linear-gradient(135deg,#ffe27a,#f5ae1c);color:white;font-size:26px;display:flex;align-items:center;justify-content:center}
+.confirm-title{font-size:19px;font-weight:700;margin:0 0 6px;color:var(--dark)}
+.confirm-desc{font-size:14px;color:#587262;margin:0 0 20px}
+.confirm-actions{display:flex;gap:10px;justify-content:center}
+.btn-choice{flex:1;padding:11px 16px;border-radius:12px;font-family:inherit;font-size:14.5px;font-weight:600;cursor:pointer;border:0}
+.btn-yes{background:linear-gradient(135deg,#246b45,#3c915b);color:white}
+.btn-no{background:#eef4f0;color:#355241;border:1px solid #c9dcd0}
+
 @media(max-width:650px){
   header.top-bar{padding:10px 4%}
   .back-link{font-size:13px}
@@ -284,12 +302,11 @@ footer{
   .menu{right:4%;top:54px}
   .page-hero{padding:36px 5% 32px}
   .place-grid{grid-template-columns:1fr;gap:14px}
+  .floating-fav-btn{width:56px;height:56px;font-size:25px}
 }
 </style>
 </head>
 <body>
-
-<script src="floating-fav.js"></script>
 
 <header class="top-bar">
   <a href="korat.html" class="back-link">
@@ -352,6 +369,22 @@ footer{
 </main>
 
 <footer><p>TRAVEL GO | ท่องเที่ยวภาคตะวันออกเฉียงเหนือ</p></footer>
+
+<div class="floating-fav-wrap" id="floatingFavWrap">
+  <button type="button" class="floating-fav-btn" id="floatingFavBtn" aria-label="รายการโปรด" title="ลากย้ายตำแหน่ง หรือกดเพื่อเปิดดูรายการโปรด">★<span class="fav-badge" id="favBadge">0</span></button>
+</div>
+
+<div class="confirm-backdrop" id="confirmModal" onclick="handleBackdropClick(event)">
+  <div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="confirm-icon">★</div>
+    <h3 class="confirm-title" id="confirmTitle">ดูรายการโปรดหรือไม่?</h3>
+    <p class="confirm-desc" id="confirmDesc"></p>
+    <div class="confirm-actions">
+      <button type="button" class="btn-choice btn-yes" onclick="confirmGoFavorites(true)">ใช่</button>
+      <button type="button" class="btn-choice btn-no" onclick="confirmGoFavorites(false)">ไม่</button>
+    </div>
+  </div>
+</div>
 
 <script>
 const FAVORITES_KEY="travelgo_favorites_v1";
@@ -588,7 +621,7 @@ const menuToggle=document.getElementById("menuToggle"),mainMenu=document.getElem
 function toggleMenu(){const isOpen=mainMenu.classList.toggle("show");menuToggle.classList.toggle("active",isOpen);menuToggle.setAttribute("aria-expanded",isOpen);menuToggle.setAttribute("aria-label",isOpen?"ปิดเมนู":"เปิดเมนู")}
 function closeMenu(){mainMenu.classList.remove("show");menuToggle.classList.remove("active");menuToggle.setAttribute("aria-expanded","false");menuToggle.setAttribute("aria-label","เปิดเมนู")}
 document.addEventListener("click",e=>{if(!mainMenu.contains(e.target)&&!menuToggle.contains(e.target))closeMenu()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeMenu();confirmGoFavorites(false)}});
 
 function handleImgError(imgEl){
   const stage=imgEl.dataset.stage||"png";
@@ -634,7 +667,14 @@ function toggleFavorite(place){
   }
   localStorage.setItem(FAVORITES_KEY,JSON.stringify(ids));
   localStorage.setItem(FAVORITES_META_KEY,JSON.stringify(meta));
+  updateBadge(true);
   applyFilters();
+}
+
+function updateBadge(animate=false){
+  const badge=document.getElementById("favBadge"),btn=document.getElementById("floatingFavBtn");
+  if(badge)badge.textContent=getFavIds().length;
+  if(animate&&btn){btn.classList.remove("pop");void btn.offsetWidth;btn.classList.add("pop")}
 }
 
 function selectCategory(category, btnEl){
@@ -710,11 +750,65 @@ function applyFilters(){
   });
 }
 
+function openConfirmModal(){
+  const count=getFavIds().length;
+  document.getElementById("confirmDesc").textContent=`คุณบันทึกรายการโปรดไว้ ${count} รายการ ต้องการกลับไปดูรายการโปรดที่หน้าหลักใช่ไหม`;
+  document.getElementById("confirmModal").classList.add("show");
+}
+function confirmGoFavorites(go){
+  document.getElementById("confirmModal").classList.remove("show");
+  if(go){window.location.href="index.html#favorites"}
+}
+function handleBackdropClick(e){if(e.target.id==="confirmModal")confirmGoFavorites(false)}
+
+(function initDraggableFloatingIcon(){
+  const wrap=document.getElementById("floatingFavWrap"),btn=document.getElementById("floatingFavBtn");
+  if(!wrap||!btn)return;
+  let down=false,moved=false,hasDragged=false,sx=0,sy=0,ox=0,oy=0;
+  function clampPosition(){
+    if(!hasDragged)return;
+    const maxX=Math.max(8,innerWidth-wrap.offsetWidth-8);
+    const maxY=Math.max(8,innerHeight-wrap.offsetHeight-8);
+    const curLeft=parseFloat(wrap.style.left);
+    const curTop=parseFloat(wrap.style.top);
+    if(!Number.isNaN(curLeft))wrap.style.left=Math.min(maxX,Math.max(8,curLeft))+"px";
+    if(!Number.isNaN(curTop))wrap.style.top=Math.min(maxY,Math.max(8,curTop))+"px";
+  }
+  btn.addEventListener("pointerdown",e=>{
+    if(e.button!==undefined&&e.button!==0)return;
+    down=true;moved=false;
+    const r=wrap.getBoundingClientRect();
+    sx=e.clientX;sy=e.clientY;ox=r.left;oy=r.top;
+    wrap.style.left=r.left+"px";wrap.style.top=r.top+"px";
+    wrap.style.right="auto";wrap.style.bottom="auto";
+    btn.setPointerCapture(e.pointerId);
+  });
+  btn.addEventListener("pointermove",e=>{
+    if(!down)return;
+    const dx=e.clientX-sx,dy=e.clientY-sy;
+    if(Math.hypot(dx,dy)>6)moved=true;
+    if(!moved)return;
+    hasDragged=true;
+    const maxX=Math.max(8,innerWidth-wrap.offsetWidth-8),maxY=Math.max(8,innerHeight-wrap.offsetHeight-8);
+    wrap.style.left=Math.min(maxX,Math.max(8,ox+dx))+"px";
+    wrap.style.top=Math.min(maxY,Math.max(8,oy+dy))+"px";
+  });
+  btn.addEventListener("pointerup",e=>{
+    if(!down)return;
+    down=false;
+    if(btn.hasPointerCapture(e.pointerId))btn.releasePointerCapture(e.pointerId);
+    if(!moved)openConfirmModal();
+  });
+  window.addEventListener("resize",clampPosition);
+})();
+
 window.addEventListener("storage",e=>{
   if(e.key===FAVORITES_KEY||e.key===FAVORITES_META_KEY){
+    updateBadge(false);
     applyFilters();
   }
 });
+updateBadge(false);
 applyFilters();
 </script>
 </body>
