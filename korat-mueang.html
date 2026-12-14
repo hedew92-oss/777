@@ -10,7 +10,7 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:'Prompt',sans-serif;scroll-behavior:smooth}
 body{background:var(--cream);color:#24352a;overflow-x:hidden}
 
-/* TOP HEADER (สอดคล้องกับ korat.html) */
+/* TOP HEADER */
 header.top-bar{
   background:linear-gradient(110deg,#174d34,#246b45);
   color:white;
@@ -206,20 +206,34 @@ main{max-width:1080px;margin:0 auto;padding:32px 6% 76px}
   position:absolute;
   top:10px;
   right:10px;
-  width:36px;height:36px;
+  width:38px;
+  height:38px;
   border-radius:50%;
-  border:1.5px solid rgba(255,255,255,0.85);
-  background:rgba(255,255,255,0.92);
-  color:#8ea195;
-  font-size:18px;
-  display:flex;align-items:center;justify-content:center;
+  border:1.5px solid rgba(255,255,255,0.9);
+  background:rgba(255,255,255,0.94);
+  color:#98aba0;
+  font-size:19px;
+  line-height:1;
+  display:flex;
+  align-items:center;
+  justify-content:center;
   cursor:pointer;
   transition:.2s;
   box-shadow:0 3px 10px rgba(0,0,0,0.18);
-  z-index:2;
+  z-index:3;
 }
-.fav-toggle:hover{border-color:var(--gold);color:var(--gold);transform:scale(1.08)}
-.fav-toggle.saved{background:linear-gradient(135deg,#ffe485,#f5ae1c);border-color:#fff;color:#ffffff;text-shadow:0 1px 2px rgba(0,0,0,0.25);box-shadow:0 4px 12px rgba(245,174,28,0.45)}
+.fav-toggle:hover{
+  border-color:var(--gold);
+  color:#e09b00;
+  transform:scale(1.08);
+}
+.fav-toggle.saved{
+  background:linear-gradient(135deg,#ffd859,#f5ae1c);
+  border-color:#ffffff;
+  color:#ffffff;
+  text-shadow:0 1px 3px rgba(122,81,0,0.45);
+  box-shadow:0 4px 14px rgba(245,174,28,0.5);
+}
 
 .card-body{padding:15px 18px 16px;display:flex;flex-direction:column;flex:1;justify-content:space-between}
 .badges{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-bottom:8px}
@@ -229,7 +243,17 @@ main{max-width:1080px;margin:0 auto;padding:32px 6% 76px}
 .place-title-link{text-decoration:none;color:inherit;display:block;margin-bottom:6px}
 .place-name{font-size:17px;font-weight:700;color:var(--dark);line-height:1.4;transition:.2s}
 .place-title-link:hover .place-name{color:var(--green)}
-.place-desc{font-size:13.5px;color:#526759;line-height:1.6;margin-bottom:12px;flex:1}
+.place-desc{
+  font-size:13.5px;
+  color:#526759;
+  line-height:1.6;
+  margin-bottom:12px;
+  flex:1;
+  display:-webkit-box;
+  -webkit-line-clamp:3;
+  -webkit-box-orient:vertical;
+  overflow:hidden;
+}
 
 .card-meta{font-size:12.5px;color:#5e7365;background:#f2f8f4;padding:6px 10px;border-radius:10px;margin-bottom:12px;display:flex;align-items:center;gap:6px}
 
@@ -262,7 +286,29 @@ main{max-width:1080px;margin:0 auto;padding:32px 6% 76px}
 }
 .map-link:hover{filter:brightness(0.97);transform:translateY(-1px)}
 
-.empty-search{grid-column:1/-1;text-align:center;padding:32px 20px;border-radius:16px;background:var(--light);color:#5c7264;font-size:14.5px}
+.empty-search{
+  grid-column:1/-1;
+  text-align:center;
+  padding:34px 20px;
+  border-radius:18px;
+  background:var(--light);
+  border:1px dashed #c6decb;
+  color:#4a6152;
+  font-size:14.5px;
+}
+.reset-btn{
+  margin-top:14px;
+  border:0;
+  background:linear-gradient(135deg,var(--dark),var(--green));
+  color:#fff;
+  font-size:13px;
+  font-weight:600;
+  padding:9px 18px;
+  border-radius:99px;
+  cursor:pointer;
+  transition:.2s;
+}
+.reset-btn:hover{filter:brightness(1.08)}
 
 footer{
   background:
@@ -317,10 +363,10 @@ footer{
   <span class="hero-tag">คัดสรร 17 จุดเด่น • อำเภอเมืองนครราชสีมา</span>
   <h1>อำเภอเมืองนครราชสีมา</h1>
   <p>รวมแลนด์มาร์กสำคัญ วัดสวย โบราณสถาน สวนบรรยากาศดี และคาเฟ่ยอดนิยมในเขตอำเภอเมืองโคราช</p>
-  <div class="filter-box">
+  <form class="filter-box" onsubmit="event.preventDefault(); applyFilters();">
     <input id="placeFilter" type="text" placeholder="ค้นหาชื่อสถานที่ เลขที่ ตำบล หรือหมวดหมู่..." oninput="applyFilters()">
-    <button type="button" onclick="applyFilters()">ค้นหา</button>
-  </div>
+    <button type="submit">ค้นหา</button>
+  </form>
 
   <div class="filter-group-label">เลือกหมวดหมู่การท่องเที่ยวที่สนใจ</div>
   <div class="pill-row" id="categoryPills">
@@ -356,13 +402,28 @@ footer{
 <script>
 const FAVORITES_KEY="travelgo_favorites_v1";
 const FAVORITES_META_KEY="travelgo_favorites_meta_v1";
+const FALLBACK_IMG="data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="360" viewBox="0 0 600 360">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d573b"/>
+      <stop offset="100%" stop-color="#3b8d61"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="360" fill="url(#bg)"/>
+  <circle cx="300" cy="145" r="42" fill="#ffe29a" fill-opacity="0.22"/>
+  <path d="M300 112c-16 0-29 13-29 29 0 22 29 49 29 49s29-27 29-49c0-16-13-29-29-29zm0 39a10 10 0 1 1 0-20 10 10 0 0 1 0 20z" fill="#ffe29a"/>
+  <text x="300" y="232" text-anchor="middle" fill="#ffffff" font-family="Prompt, sans-serif" font-size="20" font-weight="600">TRAVEL GO • KORAT</text>
+  <text x="300" y="262" text-anchor="middle" fill="#d9efe1" font-family="Prompt, sans-serif" font-size="14">รออัปเดตรูปภาพสถานที่</text>
+</svg>
+`);
 
 const placesMueang=[
   {
     no:1,
     id:"korat-mueang-1",
     page:"korat-mueang-1.html",
-    img:"korat-mueang-1.png",
+    imgBase:"korat-mueang-1",
     name:"อนุสาวรีย์ท้าวสุรนารี (ย่าโม)",
     tambon:"ตำบลในเมือง",
     mainCategory:"ท่องเที่ยวแบบครอบครัว",
@@ -375,7 +436,7 @@ const placesMueang=[
     no:2,
     id:"korat-mueang-2",
     page:"korat-mueang-2.html",
-    img:"korat-mueang-2.png",
+    imgBase:"korat-mueang-2",
     name:"ประตูชุมพล",
     tambon:"ตำบลในเมือง",
     mainCategory:"โบราณสถาน",
@@ -388,7 +449,7 @@ const placesMueang=[
     no:3,
     id:"korat-mueang-3",
     page:"korat-mueang-3.html",
-    img:"korat-mueang-3.png",
+    imgBase:"korat-mueang-3",
     name:"วัดศาลาลอย",
     tambon:"ตำบลในเมือง",
     mainCategory:"โบราณสถาน",
@@ -401,7 +462,7 @@ const placesMueang=[
     no:4,
     id:"korat-mueang-4",
     page:"korat-mueang-4.html",
-    img:"korat-mueang-4.png",
+    imgBase:"korat-mueang-4",
     name:"วัดพระนารายณ์มหาราช",
     tambon:"ตำบลในเมือง",
     mainCategory:"โบราณสถาน",
@@ -414,7 +475,7 @@ const placesMueang=[
     no:5,
     id:"korat-mueang-5",
     page:"korat-mueang-5.html",
-    img:"korat-mueang-5.png",
+    imgBase:"korat-mueang-5",
     name:"วัดป่าสาลวัน",
     tambon:"ตำบลในเมือง",
     mainCategory:"แหล่งท่องเที่ยวธรรมชาติ",
@@ -427,7 +488,7 @@ const placesMueang=[
     no:6,
     id:"korat-mueang-6",
     page:"korat-mueang-6.html",
-    img:"korat-mueang-6.png",
+    imgBase:"korat-mueang-6",
     name:"พิพิธภัณฑสถานแห่งชาติมหาวีรวงศ์",
     tambon:"ตำบลในเมือง",
     mainCategory:"โบราณสถาน",
@@ -440,7 +501,7 @@ const placesMueang=[
     no:7,
     id:"korat-mueang-7",
     page:"korat-mueang-7.html",
-    img:"korat-mueang-7.png",
+    imgBase:"korat-mueang-7",
     name:"ศาลหลักเมืองนครราชสีมา",
     tambon:"ตำบลในเมือง",
     mainCategory:"โบราณสถาน",
@@ -453,7 +514,7 @@ const placesMueang=[
     no:8,
     id:"korat-mueang-8",
     page:"korat-mueang-8.html",
-    img:"korat-mueang-8.png",
+    imgBase:"korat-mueang-8",
     name:"สวนสาธารณะบุ่งตาหลั่ว",
     tambon:"ตำบลหนองไผ่ล้อม",
     mainCategory:"แหล่งท่องเที่ยวธรรมชาติ",
@@ -466,7 +527,7 @@ const placesMueang=[
     no:9,
     id:"korat-mueang-9",
     page:"korat-mueang-9.html",
-    img:"korat-mueang-9.png",
+    imgBase:"korat-mueang-9",
     name:"Airplane Park Korat",
     tambon:"ตำบลหนองจะบก",
     mainCategory:"ท่องเที่ยวแบบครอบครัว",
@@ -479,7 +540,7 @@ const placesMueang=[
     no:10,
     id:"korat-mueang-10",
     page:"korat-mueang-10.html",
-    img:"korat-mueang-10.png",
+    imgBase:"korat-mueang-10",
     name:"Sea Sand Cactus",
     tambon:"ตำบลหนองจะบก",
     mainCategory:"ท่องเที่ยวแบบครอบครัว",
@@ -492,7 +553,7 @@ const placesMueang=[
     no:11,
     id:"korat-mueang-11",
     page:"korat-mueang-11.html",
-    img:"korat-mueang-11.png",
+    imgBase:"korat-mueang-11",
     name:"อ่างเก็บน้ำห้วยยาง",
     tambon:"ตำบลโคกกรวด",
     mainCategory:"แหล่งท่องเที่ยวธรรมชาติ",
@@ -505,7 +566,7 @@ const placesMueang=[
     no:12,
     id:"korat-mueang-12",
     page:"korat-mueang-12.html",
-    img:"korat-mueang-12.png",
+    imgBase:"korat-mueang-12",
     name:"W cafe อ่างห้วยยาง",
     tambon:"ตำบลโคกกรวด",
     mainCategory:"แหล่งท่องเที่ยวธรรมชาติ",
@@ -518,7 +579,7 @@ const placesMueang=[
     no:13,
     id:"korat-mueang-13",
     page:"korat-mueang-13.html",
-    img:"korat-mueang-13.png",
+    imgBase:"korat-mueang-13",
     name:"ข้ามคลอง คาเฟ่ (Khamklong Coffee&Garden)",
     tambon:"ตำบลโคกกรวด",
     mainCategory:"แหล่งท่องเที่ยวธรรมชาติ",
@@ -531,7 +592,7 @@ const placesMueang=[
     no:14,
     id:"korat-mueang-14",
     page:"korat-mueang-14.html",
-    img:"korat-mueang-14.png",
+    imgBase:"korat-mueang-14",
     name:"กินแฟ แลนา",
     tambon:"ตำบลโคกกรวด",
     mainCategory:"แหล่งท่องเที่ยวธรรมชาติ",
@@ -544,7 +605,7 @@ const placesMueang=[
     no:15,
     id:"korat-mueang-15",
     page:"korat-mueang-15.html",
-    img:"korat-mueang-15.png",
+    imgBase:"korat-mueang-15",
     name:"สวนสัตว์นครราชสีมา",
     tambon:"ตำบลไชยมงคล",
     mainCategory:"ท่องเที่ยวแบบครอบครัว",
@@ -557,7 +618,7 @@ const placesMueang=[
     no:16,
     id:"korat-mueang-16",
     page:"korat-mueang-16.html",
-    img:"korat-mueang-16.png",
+    imgBase:"korat-mueang-16",
     name:"พิพิธภัณฑ์ไม้กลายเป็นหิน ช้างดึกดำบรรพ์ และไดโนเสาร์",
     tambon:"ตำบลสุรนารี",
     mainCategory:"ท่องเที่ยวแบบครอบครัว",
@@ -570,7 +631,7 @@ const placesMueang=[
     no:17,
     id:"korat-mueang-17",
     page:"korat-mueang-17.html",
-    img:"korat-mueang-17.png",
+    imgBase:"korat-mueang-17",
     name:"ปราสาทหินพนมวัน",
     tambon:"ตำบลบ้านโพธิ์",
     mainCategory:"โบราณสถาน",
@@ -591,13 +652,25 @@ document.addEventListener("click",e=>{if(!mainMenu.contains(e.target)&&!menuTogg
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeMenu()});
 
 function handleImgError(imgEl){
+  const base=imgEl.dataset.base;
   const stage=imgEl.dataset.stage||"png";
-  if(stage==="png"){
-    imgEl.dataset.stage="jpg";
-    imgEl.src=imgEl.dataset.base+".jpg";
+  if(!base){
+    imgEl.onerror=null;
+    imgEl.src=FALLBACK_IMG;
     return;
   }
-  imgEl.style.display="none";
+  if(stage==="png"){
+    imgEl.dataset.stage="jpg";
+    imgEl.src=`${base}.jpg`;
+    return;
+  }
+  if(stage==="jpg"){
+    imgEl.dataset.stage="webp";
+    imgEl.src=`${base}.webp`;
+    return;
+  }
+  imgEl.onerror=null;
+  imgEl.src=FALLBACK_IMG;
 }
 
 function getFavIds(){
@@ -612,6 +685,15 @@ function getFavMeta(){
     const raw=JSON.parse(localStorage.getItem(FAVORITES_META_KEY)||"{}");
     return raw&&typeof raw==="object"?raw:{};
   }catch(e){return{}}
+}
+
+function notifyFavoritesUpdated(ids, meta){
+  window.dispatchEvent(new CustomEvent("travelgo:favorites-updated",{detail:{ids,meta}}));
+  if(typeof window.updateFloatingFav==="function"){
+    window.updateFloatingFav(ids,meta);
+  }else if(typeof window.renderFloatingFav==="function"){
+    window.renderFloatingFav(ids,meta);
+  }
 }
 
 function toggleFavorite(place){
@@ -634,6 +716,7 @@ function toggleFavorite(place){
   }
   localStorage.setItem(FAVORITES_KEY,JSON.stringify(ids));
   localStorage.setItem(FAVORITES_META_KEY,JSON.stringify(meta));
+  notifyFavoritesUpdated(ids,meta);
   applyFilters();
 }
 
@@ -648,6 +731,16 @@ function selectTambon(tambon, btnEl){
   currentTambon=tambon;
   document.querySelectorAll(".pill-btn").forEach(b=>b.classList.remove("active"));
   if(btnEl)btnEl.classList.add("active");
+  applyFilters();
+}
+
+function resetFilters(){
+  currentCategory="all";
+  currentTambon="all";
+  const input=document.getElementById("placeFilter");
+  if(input)input.value="";
+  document.querySelectorAll(".cat-pill").forEach(b=>b.classList.toggle("active",b.dataset.category==="all"));
+  document.querySelectorAll(".pill-btn").forEach(b=>b.classList.toggle("active",b.dataset.tambon==="all"));
   applyFilters();
 }
 
@@ -670,7 +763,12 @@ function applyFilters(){
   grid.innerHTML="";
 
   if(!filtered.length){
-    grid.innerHTML='<div class="empty-search">ไม่พบสถานที่ที่ตรงกับหมวดหมู่หรือคำค้นหา ลองเลือกหมวดหมู่/ตำบลอื่นดูนะครับ</div>';
+    grid.innerHTML=`
+      <div class="empty-search">
+        <div>ไม่พบสถานที่ที่ตรงกับหมวดหมู่หรือคำค้นหา ลองเลือกหมวดหมู่/ตำบลอื่นดูนะครับ</div>
+        <button type="button" class="reset-btn" onclick="resetFilters()">ล้างตัวกรองทั้งหมด</button>
+      </div>
+    `;
     return;
   }
 
@@ -682,9 +780,9 @@ function applyFilters(){
     card.innerHTML=`
       <div class="card-img-wrap">
         <span class="card-num">#${p.no}</span>
-        <button type="button" class="fav-toggle ${isSaved?"saved":""}" aria-label="บันทึกรายการโปรด" title="${isSaved?"นำออกจากรายการโปรด":"บันทึกเป็นรายการโปรด"}">★</button>
+        <button type="button" class="fav-toggle ${isSaved?"saved":""}" aria-label="บันทึกรายการโปรด" aria-pressed="${isSaved}" title="${isSaved?"นำออกจากรายการโปรด":"บันทึกเป็นรายการโปรด"}">★</button>
         <a href="${p.page}" style="display:block;width:100%;height:100%">
-          <img src="${p.img}" data-base="${p.id}" data-stage="png" alt="${p.name}" class="card-img" loading="lazy" onerror="handleImgError(this)">
+          <img src="${p.imgBase}.png" data-base="${p.imgBase}" data-stage="png" alt="${p.name}" class="card-img" loading="lazy" onerror="handleImgError(this)">
         </a>
       </div>
       <div class="card-body">
@@ -705,7 +803,11 @@ function applyFilters(){
     `;
 
     const favBtn=card.querySelector(".fav-toggle");
-    favBtn.addEventListener("click",()=>toggleFavorite(p));
+    favBtn.addEventListener("click",e=>{
+      e.preventDefault();
+      e.stopPropagation();
+      toggleFavorite(p);
+    });
     grid.appendChild(card);
   });
 }
