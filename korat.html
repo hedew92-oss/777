@@ -391,18 +391,17 @@ header{
 /* DISTRICT GRID */
 .grid{
   display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
   gap:16px;
 }
 
 .district{
   display:flex;
   align-items:center;
-  gap:10px;
   position:relative;
   overflow:hidden;
   background:linear-gradient(135deg,#ffffff,#f0f7ef);
-  padding:14px 15px;
+  padding:17px;
   border-radius:16px;
   box-shadow:0 5px 15px #24433112;
   font-size:14px;
@@ -410,8 +409,16 @@ header{
   transition:all .3s ease;
   text-decoration:none;
   color:#244331;
-  border:1.5px solid #dcebdd;
-  min-height:66px;
+  border:1px solid #dcebdd;
+  min-height:65px;
+}
+
+.district::after{
+  content:"›";
+  margin-left:auto;
+  font-size:23px;
+  color:#75a783;
+  transition:.3s;
 }
 
 .district:hover{
@@ -421,73 +428,20 @@ header{
   border-color:#9fc9a5;
 }
 
-.district.is-fav{
-  border-color:#f0b92d;
-  background:linear-gradient(135deg,#fffdf5,#fff7de);
-  box-shadow:0 8px 20px rgba(245,174,28,0.18);
-}
-
-.district-name{
-  flex:1;
-  min-width:0;
-  line-height:1.4;
-}
-
-.district-actions{
-  display:flex;
-  align-items:center;
-  gap:8px;
-  margin-left:auto;
-  flex-shrink:0;
-}
-
-.fav-toggle{
-  width:32px;
-  height:32px;
-  border-radius:50%;
-  border:1.5px solid #d5e5d8;
-  background:#ffffff;
-  color:#98ab9e;
-  font-size:16px;
-  display:inline-flex;
-  align-items:center;
-  justify-content:center;
-  cursor:pointer;
-  transition:.2s;
-  padding:0;
-  line-height:1;
-}
-
-.fav-toggle:hover{
-  border-color:#f5ae1c;
-  color:#f5ae1c;
-  transform:scale(1.1);
-}
-
-.fav-toggle.saved{
-  background:linear-gradient(135deg,#ffe485,#f5ae1c);
-  border-color:#f0ad1c;
-  color:#ffffff;
-  text-shadow:0 1px 2px rgba(0,0,0,0.22);
-  box-shadow:0 3px 9px rgba(245,174,28,0.38);
-}
-
-.district-arrow{
-  font-size:22px;
-  color:#75a783;
-  transition:.3s;
-  line-height:1;
-}
-
-.district:hover .district-arrow{
-  transform:translateX(3px);
+.district:hover::after{
+  transform:translateX(4px);
   color:#246b45;
+}
+
+.district:active{
+  transform:scale(.97);
 }
 
 .number{
   color:white;
   background:linear-gradient(135deg,#4b9560,#246b45);
   font-weight:600;
+  margin-right:12px;
   min-width:30px;
   height:30px;
   border-radius:10px;
@@ -495,7 +449,6 @@ header{
   align-items:center;
   justify-content:center;
   font-size:12px;
-  flex-shrink:0;
   box-shadow:0 3px 7px #246b4535;
 }
 
@@ -675,14 +628,14 @@ footer::after{
   }
 
   .district{
-    padding:12px 13px;
+    padding:14px 12px;
     font-size:13px;
     min-height:56px;
   }
 
   .number{
-    min-width:26px;
-    height:26px;
+    min-width:25px;
+    height:25px;
   }
 
   .decoration{font-size:30px}
@@ -789,7 +742,6 @@ footer::after{
 
 <script>
 const FAVORITES_KEY = "travelgo_favorites_v1";
-const FAVORITES_META_KEY = "travelgo_favorites_meta_v1";
 
 const IMAGE_FOLDER = "";
 const PAGE_IMAGES = {
@@ -815,38 +767,38 @@ const cityImg = document.getElementById("cityImg");
 if(cityImg && PAGE_IMAGES.cityBanner) cityImg.src = getImageUrl(PAGE_IMAGES.cityBanner);
 
 const districts = [
-  { id: "district-korat-mueang", name: "อำเภอเมืองนครราชสีมา", file: "korat-mueang.html" },
-  { id: "district-korat-khonburi", name: "อำเภอครบุรี", file: "korat-khonburi.html" },
-  { id: "district-korat-soengsang", name: "อำเภอเสิงสาง", file: "korat-soengsang.html" },
-  { id: "district-korat-khong", name: "อำเภอคง", file: "korat-khong.html" },
-  { id: "district-korat-banlueam", name: "อำเภอบ้านเหลื่อม", file: "korat-banlueam.html" },
-  { id: "district-korat-chakkarat", name: "อำเภอจักราช", file: "korat-chakkarat.html" },
-  { id: "district-korat-chokchai", name: "อำเภอโชคชัย", file: "korat-chokchai.html" },
-  { id: "district-korat-dankhunthot", name: "อำเภอด่านขุนทด", file: "korat-dankhunthot.html" },
-  { id: "district-korat-nonthai", name: "อำเภอโนนไทย", file: "korat-nonthai.html" },
-  { id: "district-korat-nonsung", name: "อำเภอโนนสูง", file: "korat-nonsung.html" },
-  { id: "district-korat-khamsakaesaeng", name: "อำเภอขามสะแกแสง", file: "korat-khamsakaesaeng.html" },
-  { id: "district-korat-buayai", name: "อำเภอบัวใหญ่", file: "korat-buayai.html" },
-  { id: "district-korat-prathai", name: "อำเภอประทาย", file: "korat-prathai.html" },
-  { id: "district-korat-pakthongchai", name: "อำเภอปักธงชัย", file: "korat-pakthongchai.html" },
-  { id: "district-korat-phimai", name: "อำเภอพิมาย", file: "korat-phimai.html" },
-  { id: "district-korat-huaithalaeng", name: "อำเภอห้วยแถลง", file: "korat-huaithalaeng.html" },
-  { id: "district-korat-chumphuang", name: "อำเภอชุมพวง", file: "korat-chumphuang.html" },
-  { id: "district-korat-sungnoen", name: "อำเภอสูงเนิน", file: "korat-sungnoen.html" },
-  { id: "district-korat-khamthaleso", name: "อำเภอขามทะเลสอ", file: "korat-khamthaleso.html" },
-  { id: "district-korat-sikhio", name: "อำเภอสีคิ้ว", file: "korat-sikhio.html" },
-  { id: "district-korat-pakchong", name: "อำเภอปากช่อง", file: "korat-pakchong.html" },
-  { id: "district-korat-nongbunmak", name: "อำเภอหนองบุญมาก", file: "korat-nongbunmak.html" },
-  { id: "district-korat-kaengsanamnang", name: "อำเภอแก้งสนามนาง", file: "korat-kaengsanamnang.html" },
-  { id: "district-korat-nondaeng", name: "อำเภอโนนแดง", file: "korat-nondaeng.html" },
-  { id: "district-korat-wangnamkhiao", name: "อำเภอวังน้ำเขียว", file: "korat-wangnamkhiao.html" },
-  { id: "district-korat-thepharak", name: "อำเภอเทพารักษ์", file: "korat-thepharak.html" },
-  { id: "district-korat-mueangyang", name: "อำเภอเมืองยาง", file: "korat-mueangyang.html" },
-  { id: "district-korat-phrathongkham", name: "อำเภอพระทองคำ", file: "korat-phrathongkham.html" },
-  { id: "district-korat-lamthamenchai", name: "อำเภอลำทะเมนชัย", file: "korat-lamthamenchai.html" },
-  { id: "district-korat-bualai", name: "อำเภอบัวลาย", file: "korat-bualai.html" },
-  { id: "district-korat-sida", name: "อำเภอสีดา", file: "korat-sida.html" },
-  { id: "district-korat-chaloemphrakiat", name: "อำเภอเฉลิมพระเกียรติ", file: "korat-chaloemphrakiat.html" }
+  { name: "อำเภอเมืองนครราชสีมา", file: "korat-mueang.html" },
+  { name: "อำเภอครบุรี", file: "korat-khonburi.html" },
+  { name: "อำเภอเสิงสาง", file: "korat-soengsang.html" },
+  { name: "อำเภอคง", file: "korat-khong.html" },
+  { name: "อำเภอบ้านเหลื่อม", file: "korat-banlueam.html" },
+  { name: "อำเภอจักราช", file: "korat-chakkarat.html" },
+  { name: "อำเภอโชคชัย", file: "korat-chokchai.html" },
+  { name: "อำเภอด่านขุนทด", file: "korat-dankhunthot.html" },
+  { name: "อำเภอโนนไทย", file: "korat-nonthai.html" },
+  { name: "อำเภอโนนสูง", file: "korat-nonsung.html" },
+  { name: "อำเภอขามสะแกแสง", file: "korat-khamsakaesaeng.html" },
+  { name: "อำเภอบัวใหญ่", file: "korat-buayai.html" },
+  { name: "อำเภอประทาย", file: "korat-prathai.html" },
+  { name: "อำเภอปักธงชัย", file: "korat-pakthongchai.html" },
+  { name: "อำเภอพิมาย", file: "korat-phimai.html" },
+  { name: "อำเภอห้วยแถลง", file: "korat-huaithalaeng.html" },
+  { name: "อำเภอชุมพวง", file: "korat-chumphuang.html" },
+  { name: "อำเภอสูงเนิน", file: "korat-sungnoen.html" },
+  { name: "อำเภอขามทะเลสอ", file: "korat-khamthaleso.html" },
+  { name: "อำเภอสีคิ้ว", file: "korat-sikhio.html" },
+  { name: "อำเภอปากช่อง", file: "korat-pakchong.html" },
+  { name: "อำเภอหนองบุญมาก", file: "korat-nongbunmak.html" },
+  { name: "อำเภอแก้งสนามนาง", file: "korat-kaengsanamnang.html" },
+  { name: "อำเภอโนนแดง", file: "korat-nondaeng.html" },
+  { name: "อำเภอวังน้ำเขียว", file: "korat-wangnamkhiao.html" },
+  { name: "อำเภอเทพารักษ์", file: "korat-thepharak.html" },
+  { name: "อำเภอเมืองยาง", file: "korat-mueangyang.html" },
+  { name: "อำเภอพระทองคำ", file: "korat-phrathongkham.html" },
+  { name: "อำเภอลำทะเมนชัย", file: "korat-lamthamenchai.html" },
+  { name: "อำเภอบัวลาย", file: "korat-bualai.html" },
+  { name: "อำเภอสีดา", file: "korat-sida.html" },
+  { name: "อำเภอเฉลิมพระเกียรติ", file: "korat-chaloemphrakiat.html" }
 ];
 
 function getFavIds(){
@@ -854,45 +806,6 @@ function getFavIds(){
     const raw = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
     return Array.isArray(raw) ? raw.filter(id => typeof id === "string" && id.trim()) : [];
   }catch(e){ return []; }
-}
-
-function getFavMeta(){
-  try{
-    const raw = JSON.parse(localStorage.getItem(FAVORITES_META_KEY) || "{}");
-    return raw && typeof raw === "object" ? raw : {};
-  }catch(e){ return {}; }
-}
-
-function toggleDistrictFavorite(event, districtId){
-  event.preventDefault();
-  event.stopPropagation();
-
-  const item = districts.find(d => d.id === districtId);
-  if(!item) return;
-
-  const ids = getFavIds();
-  const meta = getFavMeta();
-  const idx = ids.indexOf(item.id);
-
-  if(idx > -1){
-    ids.splice(idx, 1);
-    delete meta[item.id];
-  }else{
-    ids.push(item.id);
-    meta[item.id] = {
-      id: item.id,
-      title: item.name,
-      province: "นครราชสีมา",
-      district: item.name,
-      category: "อำเภอ",
-      href: item.file
-    };
-  }
-
-  localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids));
-  localStorage.setItem(FAVORITES_META_KEY, JSON.stringify(meta));
-  updateBadge(true);
-  searchDistrict();
 }
 
 function updateBadge(animate = false){
@@ -907,26 +820,14 @@ function updateBadge(animate = false){
 }
 
 function showDistricts(data){
-  const favIds = new Set(getFavIds());
   document.getElementById("districtList").innerHTML =
   data.length
-  ? data.map(item => {
-      const isSaved = favIds.has(item.id);
-      return `
-        <a class="district ${isSaved ? "is-fav" : ""}" href="${item.file}">
-          <span class="number">${districts.indexOf(item)+1}</span>
-          <span class="district-name">${item.name}</span>
-          <span class="district-actions">
-            <button type="button"
-              class="fav-toggle ${isSaved ? "saved" : ""}"
-              aria-label="บันทึกรายการโปรด"
-              title="${isSaved ? "นำออกจากรายการโปรด" : "บันทึกเป็นรายการโปรด"}"
-              onclick="toggleDistrictFavorite(event, '${item.id}')">★</button>
-            <span class="district-arrow">›</span>
-          </span>
-        </a>
-      `;
-    }).join("")
+  ? data.map(item=>`
+    <a class="district" href="${item.file}">
+      <span class="number">${districts.indexOf(item)+1}</span>
+      ${item.name}
+    </a>
+  `).join("")
   : `<p class="not-found">ไม่พบอำเภอที่ค้นหา</p>`;
 }
 
@@ -1036,9 +937,8 @@ function handleBackdropClick(e){
 })();
 
 window.addEventListener("storage", e => {
-  if(e.key === FAVORITES_KEY || e.key === FAVORITES_META_KEY){
-    updateBadge(false);
-    searchDistrict();
+  if(e.key === FAVORITES_KEY){
+    updateBadge(true);
   }
 });
 
