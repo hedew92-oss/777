@@ -1,868 +1,571 @@
-
 <!DOCTYPE html>
 <html lang="th">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>สถานที่ท่องเที่ยว ตำบลในเมือง | TRAVEL GO</title>
+<title>อนุสาวรีย์ท้าวสุรนารี (ย่าโม) | TRAVEL GO</title>
 <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-font-family:'Prompt',sans-serif;
-background:#f2f9f3;
-background-image:
-radial-gradient(#246b451c 1.25px,transparent 1.25px),
-linear-gradient(180deg,#eef7f0,#f7fbf4 55%,#edf6ee);
-background-size:22px 22px,100% 100%;
-color:#1f3d2b;
-line-height:1.6;
-min-height:100vh;
-}
+:root{--green:#2f7d54;--dark:#163b29;--light:#eef7f1;--cream:#f8fbf8;--gold:#f5ae1c;--mint:#4ea676}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Prompt',sans-serif;scroll-behavior:smooth}
+body{background:var(--cream);color:#24352a;overflow-x:hidden}
 
-/* HEADER */
-header{
-background:linear-gradient(110deg,#174d34,#246b45);
-color:white;
-padding:14px 6%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-box-shadow:0 4px 16px #18492e2e;
-position:sticky;
-top:0;
-z-index:1000;
+/* TOP HEADER */
+header.top-bar{
+  background:linear-gradient(110deg,#174d34,#246b45);
+  color:white;
+  padding:11px 5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:1000;
+  box-shadow:0 3px 12px #153d2b25;
 }
-
 .back-link{
-display:flex;
-align-items:center;
-gap:9px;
-color:#e8f8ed;
-text-decoration:none;
-font-size:14px;
-font-weight:500;
-padding:5px 0;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  color:white;
+  text-decoration:none;
+  font-size:14px;
+  font-weight:500;
 }
-
-.back-link:hover{color:white}
-
 .back-icon{
-width:34px;
-height:34px;
-border-radius:50%;
-background:#ffffff20;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:25px;
-line-height:1;
+  width:34px;
+  height:34px;
+  border:1px solid #ffffff90;
+  border-radius:50%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:23px;
+  transition:.25s;
 }
-
+.back-link:hover .back-icon{
+  background:#ffffff20;
+  transform:translateX(-3px);
+}
 .menu-toggle{
-width:42px;
-height:42px;
-border:1px solid #ffffff45;
-border-radius:11px;
-background:#ffffff12;
-display:flex;
-flex-direction:column;
-align-items:center;
-justify-content:center;
-gap:5px;
-cursor:pointer;
+  width:38px;
+  height:36px;
+  border:1px solid #ffffff90;
+  border-radius:9px;
+  background:transparent;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  gap:4px;
+  cursor:pointer;
 }
-
 .menu-toggle span{
-width:19px;
-height:2px;
-border-radius:3px;
-background:white;
-transition:.2s;
+  width:19px;
+  height:2px;
+  background:white;
+  border-radius:5px;
+  transition:.25s;
 }
-
-.menu-toggle:hover{background:#ffffff25}
-
+.menu-toggle.active span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.menu-toggle.active span:nth-child(2){opacity:0}
+.menu-toggle.active span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
 .menu{
-position:absolute;
-top:calc(100% + 8px);
-right:6%;
-width:220px;
-padding:8px;
-background:white;
-border:1px solid #cce3d1;
-border-radius:14px;
-box-shadow:0 10px 28px #153c2540;
-display:none;
+  position:absolute;
+  top:58px;
+  right:5%;
+  width:200px;
+  background:white;
+  border-radius:13px;
+  padding:8px;
+  box-shadow:0 7px 25px #00000020;
+  display:none;
+  flex-direction:column;
+  gap:2px;
 }
-
-.menu.show{display:block}
-
+.menu.show{display:flex}
 .menu a{
-display:flex;
-align-items:center;
-gap:10px;
-padding:11px 12px;
-border-radius:9px;
-color:#28583b;
-text-decoration:none;
-font-size:14px;
-transition:.2s;
+  display:block;
+  color:#244331;
+  text-decoration:none;
+  padding:11px 12px;
+  font-size:13px;
+  border-radius:8px;
+  transition:.2s;
 }
-
 .menu a:hover{
-background:#e9f5ec;
-color:#174d34;
+  background:#e6f3e9;
+  padding-left:17px;
 }
 
-/* HERO */
-.hero{
-position:relative;
-overflow:hidden;
-background:
-linear-gradient(180deg,#174d3460,#174d34a8),
-var(--hero-bg,url("yamo.jpeg")) center 42%/cover no-repeat;
-color:white;
-text-align:center;
-padding:85px 18px;
-box-shadow:0 8px 24px #1d5c3a24;
+/* HERO / BREADCRUMB */
+.detail-hero{
+  background:linear-gradient(125deg,#163b29,#246b45,#2f7d54);
+  color:white;
+  padding:28px 6% 34px;
+}
+.breadcrumb{
+  max-width:980px;
+  margin:0 auto 10px;
+  font-size:13px;
+  opacity:.95;
+}
+.breadcrumb a{color:#ffe29a;text-decoration:none;font-weight:500}
+.breadcrumb a:hover{text-decoration:underline}
+.hero-inner{
+  max-width:980px;
+  margin:0 auto;
+}
+.badges{
+  display:flex;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:10px;
+}
+.badge-tambon{
+  font-size:12px;
+  font-weight:600;
+  background:rgba(255,255,255,0.16);
+  border:1px solid rgba(255,255,255,0.38);
+  color:#ffffff;
+  padding:4px 12px;
+  border-radius:99px;
+}
+.badge-cat{
+  font-size:12px;
+  font-weight:600;
+  background:rgba(255,226,154,0.22);
+  border:1px solid rgba(255,226,154,0.65);
+  color:#ffe7a8;
+  padding:4px 12px;
+  border-radius:99px;
+}
+.detail-hero h1{
+  font-size:clamp(24px,4.5vw,38px);
+  font-weight:700;
+  color:#ffe29a;
+  line-height:1.3;
+  margin-bottom:6px;
+}
+.detail-hero p.sub{
+  font-size:14px;
+  opacity:.92;
 }
 
-.hero h1{
-font-size:36px;
-margin:0 0 8px;
-font-weight:700;
-text-shadow:0 3px 8px #0008;
+/* MAIN CONTENT */
+main{
+  max-width:980px;
+  margin:-18px auto 76px;
+  padding:0 5%;
+}
+.detail-card{
+  background:white;
+  border:1.5px solid #d4e6d9;
+  border-radius:22px;
+  overflow:hidden;
+  box-shadow:0 10px 28px rgba(22,59,41,0.1);
+}
+.gallery-wrap{
+  position:relative;
+  width:100%;
+  height:min(420px,54vw);
+  background:linear-gradient(135deg,#dfeee4,#eef7f1);
+  overflow:hidden;
+}
+.gallery-img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  display:block;
+}
+.no-badge{
+  position:absolute;
+  top:14px;
+  left:14px;
+  background:linear-gradient(135deg,var(--dark),var(--green));
+  color:white;
+  font-size:12.5px;
+  font-weight:700;
+  padding:5px 12px;
+  border-radius:10px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.25);
 }
 
-.hero p{
-margin:0;
-color:#ffffff;
-font-size:16px;
-font-weight:400;
-text-shadow:0 2px 6px #0009;
+.content-body{
+  padding:22px 24px 26px;
+}
+.action-bar{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-bottom:22px;
+  padding-bottom:18px;
+  border-bottom:1px dashed #dce9e0;
+}
+.fav-action-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  border:1.5px solid #e6c35c;
+  background:#fff8e1;
+  color:#7a5100;
+  font-size:14px;
+  font-weight:700;
+  padding:10px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  transition:.2s;
+}
+.fav-action-btn:hover{transform:translateY(-1px);background:#ffefc2}
+.fav-action-btn.saved{
+  background:linear-gradient(135deg,#ffd859,#f5ae1c);
+  border-color:#f5ae1c;
+  color:#163b29;
+  box-shadow:0 6px 16px rgba(245,174,28,0.35);
+}
+.map-action-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  text-decoration:none;
+  background:linear-gradient(135deg,var(--dark),var(--green));
+  color:white;
+  font-size:14px;
+  font-weight:600;
+  padding:10px 18px;
+  border-radius:12px;
+  transition:.2s;
+}
+.map-action-btn:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.back-list-btn{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  text-decoration:none;
+  background:#f2f8f4;
+  border:1px solid #d5e6da;
+  color:var(--dark);
+  font-size:13.5px;
+  font-weight:600;
+  padding:10px 16px;
+  border-radius:12px;
+  transition:.2s;
+}
+.back-list-btn:hover{background:#e5f2e9}
+
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:12px;
+  margin-bottom:22px;
+}
+.info-box{
+  background:#f7fbf8;
+  border:1px solid #dcebe0;
+  border-radius:14px;
+  padding:12px 14px;
+}
+.info-label{font-size:12px;color:#627869;margin-bottom:3px}
+.info-val{font-size:14px;font-weight:600;color:var(--dark)}
+
+.sec-block{margin-bottom:20px}
+.sec-block:last-child{margin-bottom:0}
+.sec-title{
+  font-size:17px;
+  font-weight:700;
+  color:var(--dark);
+  margin-bottom:8px;
+}
+.sec-desc{
+  font-size:14.5px;
+  color:#3f5446;
+  line-height:1.75;
+}
+.highlight-list{
+  list-style:none;
+  display:grid;
+  gap:8px;
+}
+.highlight-list li{
+  background:var(--light);
+  border-left:4px solid var(--green);
+  padding:9px 13px;
+  border-radius:0 10px 10px 0;
+  font-size:13.8px;
+  color:#273b2e;
 }
 
-.container{max-width:1120px;margin:38px auto;padding:0 18px}
-.heading{text-align:center;margin-bottom:26px}
-.heading h2{font-size:25px;margin:0 0 6px;color:#1b5737}
-.heading p{color:#5a7564;margin:0;font-size:14px}
-
-.controls{
-display:grid;
-grid-template-columns:1fr 190px 190px;
-gap:12px;
-margin-bottom:22px;
-}
-.search,.filter{
-width:100%;
-padding:13px 15px;
-border:1.5px solid #b8dbc1;
-border-radius:13px;
-font-family:inherit;
-font-size:14px;
-background:white;
-color:#1f3d2b;
-outline:none;
-box-shadow:0 4px 14px #246b4510;
-}
-.search:focus,.filter:focus{
-border-color:#2c8254;
-box-shadow:0 0 0 3px #2c825420;
-}
-.result-count{
-font-size:13px;
-color:#66806e;
-margin:0 0 14px;
-}
-
-.list{
-display:grid;
-grid-template-columns:repeat(3,minmax(0,1fr));
-gap:20px;
-}
-.place-card{
-position:relative;
-overflow:hidden;
-background:#fff;
-border:1px solid #cce3d1;
-border-radius:17px;
-box-shadow:0 5px 18px #246b4512;
-transition:.22s;
-display:flex;
-flex-direction:column;
-}
-.place-card:hover{
-transform:translateY(-5px);
-box-shadow:0 12px 26px #246b4522;
-border-color:#85c394;
-}
-.place-image{
-position:relative;
-width:100%;
-aspect-ratio:16/10;
-overflow:hidden;
-background:linear-gradient(135deg,#dceee0,#b9d9c1);
-}
-.place-image img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
-transition:transform .35s;
-}
-.place-card:hover .place-image img{transform:scale(1.045)}
-.place-image.image-error::after{
-content:"ไม่พบรูปภาพ";
-position:absolute;
-inset:0;
-display:flex;
-align-items:center;
-justify-content:center;
-color:#587262;
-font-size:14px;
-}
-.place-number{
-position:absolute;
-left:12px;
-top:12px;
-background:#1d5c3ae8;
-color:white;
-padding:4px 10px;
-border-radius:20px;
-font-size:12px;
-}
-.star-btn{
-position:absolute;
-top:11px;
-right:11px;
-z-index:2;
-width:37px;
-height:37px;
-border-radius:50%;
-border:1px solid #d9e6dc;
-background:#ffffffed;
-color:#8fa396;
-font-size:20px;
-display:flex;
-align-items:center;
-justify-content:center;
-cursor:pointer;
-box-shadow:0 3px 10px #1f3d2b20;
-transition:.2s;
-}
-.star-btn:hover{transform:scale(1.1);color:#e59e10}
-.star-btn.saved{
-background:linear-gradient(135deg,#ffd34d,#f0a316);
-border-color:#e29810;
-color:white;
-}
-.place-content{
-padding:16px;
-display:flex;
-flex-direction:column;
-flex:1;
-}
-.category{
-display:inline-flex;
-align-self:flex-start;
-background:#e7f4e9;
-color:#287148;
-border:1px solid #cce5d1;
-padding:3px 10px;
-border-radius:20px;
-font-size:11px;
-margin-bottom:9px;
-}
-.place-title{
-font-size:17px;
-font-weight:600;
-color:#18472d;
-line-height:1.45;
-margin:0 0 7px;
-}
-.place-desc{
-font-size:13px;
-color:#587262;
-font-weight:300;
-line-height:1.65;
-margin:0 0 8px;
-flex:1;
-}
-.place-sub{
-font-size:12px;
-color:#829488;
-margin:0 0 14px;
-}
-.btn-open{
-display:flex;
-align-items:center;
-justify-content:center;
-gap:6px;
-padding:10px 14px;
-border-radius:11px;
-background:linear-gradient(135deg,#246b45,#3c915b);
-color:white;
-text-decoration:none;
-font-size:13px;
-font-weight:500;
-transition:.2s;
-}
-.btn-open:hover{
-background:linear-gradient(135deg,#195434,#2d7a49);
-transform:translateY(-2px);
-}
-.empty{
-grid-column:1/-1;
-text-align:center;
-padding:38px 20px;
-background:white;
-border-radius:16px;
-color:#5d7566;
-border:1px solid #cce3d1;
-}
 footer{
-background:linear-gradient(90deg,#1d5c3a,#246b45 60%,#2f7d52);
-color:#e9faee;
-text-align:center;
-padding:22px 16px;
-font-size:13px;
-margin-top:44px;
+  background:
+    radial-gradient(circle at 15% 20%,#ffffff12,transparent 30%),
+    linear-gradient(120deg,#123e2b,#246b45,#174d34);
+  color:white;
+  text-align:center;
+  padding:28px 15px;
+  font-size:13px;
 }
 
-/* FLOATING FAVORITES */
-.floating-fav-wrap{
-position:fixed;
-right:22px;
-bottom:28px;
-z-index:999;
-touch-action:none;
-user-select:none;
-}
-.floating-fav-btn{
-position:relative;
-width:62px;
-height:62px;
-border-radius:50%;
-border:2px solid #ffe07d;
-background:linear-gradient(135deg,#f8be24,#e3930b);
-color:white;
-font-size:28px;
-display:flex;
-align-items:center;
-justify-content:center;
-cursor:grab;
-box-shadow:0 10px 24px #1f3d2b3b,0 0 0 4px #f8be242e;
-}
-.floating-fav-btn:active{cursor:grabbing}
-.floating-fav-btn.pop{animation:badgePop .35s ease}
-@keyframes badgePop{
-0%{transform:scale(1)}
-45%{transform:scale(1.18)}
-100%{transform:scale(1)}
-}
-.fav-badge{
-position:absolute;
-top:-4px;
-right:-4px;
-min-width:24px;
-height:24px;
-padding:0 6px;
-border-radius:999px;
-background:#e53935;
-color:white;
-border:2px solid white;
-font-size:12px;
-font-weight:700;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-
-/* CONFIRM MODAL */
-.confirm-backdrop{
-position:fixed;
-inset:0;
-background:#0e241866;
-backdrop-filter:blur(2px);
-z-index:1000;
-display:none;
-align-items:center;
-justify-content:center;
-padding:18px;
-}
-.confirm-backdrop.show{display:flex}
-.confirm-box{
-width:min(360px,100%);
-background:white;
-border:1px solid #cce3d1;
-border-radius:20px;
-padding:24px 22px;
-text-align:center;
-box-shadow:0 18px 40px #102b1c40;
-}
-.confirm-icon{
-width:52px;height:52px;
-margin:0 auto 12px;
-border-radius:50%;
-background:linear-gradient(135deg,#ffe27a,#f5ae1c);
-color:white;
-font-size:26px;
-display:flex;
-align-items:center;
-justify-content:center;
-}
-.confirm-title{font-size:19px;font-weight:700;margin:0 0 6px;color:#18472d}
-.confirm-desc{font-size:14px;color:#587262;margin:0 0 20px}
-.confirm-actions{display:flex;gap:10px}
-.btn-choice{
-flex:1;
-padding:11px 16px;
-border-radius:12px;
-font-family:inherit;
-font-size:14px;
-font-weight:600;
-cursor:pointer;
-border:none;
-}
-.btn-yes{background:#246b45;color:white}
-.btn-no{background:#eef4f0;color:#355241;border:1px solid #c9dcd0}
-
-/* RESPONSIVE */
-@media(max-width:900px){
-.list{grid-template-columns:repeat(2,minmax(0,1fr))}
-.controls{grid-template-columns:1fr 1fr}
-.search{grid-column:1/-1}
-}
-@media(max-width:600px){
-header{padding:12px 16px}
-.menu{right:16px}
-.back-link{font-size:13px}
-.hero{padding:70px 16px}
-.hero h1{font-size:28px}
-.container{margin:28px auto;padding:0 14px}
-.heading h2{font-size:21px}
-.controls{grid-template-columns:1fr}
-.search{grid-column:auto}
-.list{grid-template-columns:1fr;gap:16px}
-.place-card{border-radius:15px}
-.place-image{aspect-ratio:16/9}
-.place-content{padding:15px}
-.place-title{font-size:16px}
-.floating-fav-btn{width:56px;height:56px;font-size:25px}
+@media(max-width:650px){
+  header.top-bar{padding:10px 4%}
+  .content-body{padding:18px 16px 22px}
+  .action-bar{flex-direction:column}
+  .fav-action-btn,.map-action-btn,.back-list-btn{justify-content:center;width:100%}
 }
 </style>
 </head>
-
 <body>
 
-<header>
-<a href="korat-mueang.html" class="back-link" onclick="goBack(event)">
-<span class="back-icon">‹</span>
-ย้อนกลับ
-</a>
+<script src="floating-fav.js"></script>
 
-<button class="menu-toggle" id="menuToggle"
-type="button" aria-label="เปิดเมนู" aria-expanded="false">
-<span></span>
-<span></span>
-<span></span>
-</button>
+<header class="top-bar">
+  <a href="korat-mueang.html" class="back-link">
+    <span class="back-icon">‹</span>
+    ย้อนกลับ
+  </a>
 
-<nav class="menu" id="menu">
-<a href="index.html">⌂ หน้าแรก</a>
-<a href="korat-mueang.html">▦ กลับหน้าอำเภอเมือง</a>
-<a href="index.html#favorites">★ รายการโปรด</a>
-<a href="weather.html">☀ สภาพอากาศ</a>
-</nav>
+  <button type="button" class="menu-toggle" id="menuToggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainMenu" onclick="toggleMenu()">
+    <span></span>
+    <span></span>
+    <span></span>
+  </button>
+
+  <nav class="menu" id="mainMenu">
+    <a href="index.html" onclick="closeMenu()">⌂ หน้าแรก</a>
+    <a href="korat.html" onclick="closeMenu()">▦ นครราชสีมา</a>
+    <a href="korat-mueang.html" onclick="closeMenu()">◎ อำเภอเมืองนครราชสีมา</a>
+    <a href="index.html#favorites" onclick="closeMenu()">★ รายการโปรด</a>
+    <a href="weather.html" onclick="closeMenu()">☀ สภาพอากาศ</a>
+  </nav>
 </header>
 
-<section class="hero" id="heroSection">
-<h1>ตำบลในเมือง</h1>
-<p>อำเภอเมืองนครราชสีมา · จังหวัดนครราชสีมา</p>
+<section class="detail-hero">
+  <div class="hero-inner">
+    <div class="breadcrumb">
+      <a href="index.html">หน้าแรก</a> /
+      <a href="korat.html">นครราชสีมา</a> /
+      <a href="korat-mueang.html">อำเภอเมืองนครราชสีมา</a> /
+      <span>อนุสาวรีย์ท้าวสุรนารี (ย่าโม)</span>
+    </div>
+    <div class="badges">
+      <span class="badge-tambon" id="placeTambon">ตำบลในเมือง</span>
+      <span class="badge-cat" id="placeCategory">ท่องเที่ยวแบบครอบครัว • แลนด์มาร์ก</span>
+    </div>
+    <h1 id="placeName">อนุสาวรีย์ท้าวสุรนารี (ย่าโม)</h1>
+    <p class="sub">อำเภอเมืองนครราชสีมา จังหวัดนครราชสีมา</p>
+  </div>
 </section>
 
-<main class="container">
-<div class="heading">
-<h2>สถานที่ท่องเที่ยวในตำบลในเมือง</h2>
-<p>ค้นหา เลือกหมวดหมู่ และบันทึกสถานที่ที่สนใจได้</p>
-</div>
+<main>
+  <article class="detail-card">
+    <div class="gallery-wrap">
+      <span class="no-badge" id="placeNo">#1</span>
+      <img
+        id="placeImg"
+        src="korat-mueang-1.png"
+        data-base="korat-mueang-1"
+        data-stage="png"
+        alt="อนุสาวรีย์ท้าวสุรนารี (ย่าโม)"
+        class="gallery-img"
+        onerror="handleImgError(this)"
+      >
+    </div>
 
-<div class="controls">
-<input class="search" id="search" type="text"
-placeholder="🔍 ค้นหาสถานที่ท่องเที่ยว..."
-oninput="searchPlace()">
+    <div class="content-body">
+      <div class="action-bar">
+        <button type="button" class="fav-action-btn" id="detailFavBtn" aria-pressed="false" onclick="togglePlaceFavorite()">
+          <span id="detailFavStar">☆</span>
+          <span id="detailFavText">บันทึกเป็นรายการโปรด</span>
+        </button>
+        <a
+          id="detailMapBtn"
+          href="https://www.google.com/maps/search/?api=1&query=อนุสาวรีย์ท้าวสุรนารี+นครราชสีมา"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="map-action-btn"
+        >
+          เปิดแผนที่ Google Maps ↗
+        </a>
+        <a href="korat-mueang.html" class="back-list-btn">← กลับหน้ารวมอำเภอเมือง</a>
+      </div>
 
-<select class="filter" id="categoryFilter" onchange="searchPlace()">
-<option value="all">ทุกหมวดหมู่</option>
-<option value="ประวัติศาสตร์">ประวัติศาสตร์</option>
-<option value="วัด">วัด</option>
-<option value="พิพิธภัณฑ์">พิพิธภัณฑ์</option>
-<option value="ศิลปะ">ศิลปะและวัฒนธรรม</option>
-<option value="สวน">สวนสาธารณะ</option>
-<option value="ตลาด">ตลาดและชุมชน</option>
-</select>
+      <div class="info-grid">
+        <div class="info-box">
+          <div class="info-label">พื้นที่ / ตำบล</div>
+          <div class="info-val" id="infoTambon">ตำบลในเมือง อ.เมืองนครราชสีมา</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">เวลาเปิด-ปิด</div>
+          <div class="info-val" id="infoTime">เปิดตลอด 24 ชั่วโมง</div>
+        </div>
+        <div class="info-box">
+          <div class="info-label">หมวดหมู่</div>
+          <div class="info-val" id="infoCat">ท่องเที่ยวแบบครอบครัว • แลนด์มาร์ก</div>
+        </div>
+      </div>
 
-<select class="filter" id="sortFilter" onchange="searchPlace()">
-<option value="default">เรียงตามลำดับเดิม</option>
-<option value="az">เรียงตามชื่อ ก-ฮ</option>
-<option value="za">เรียงตามชื่อ ฮ-ก</option>
-</select>
-</div>
+      <div class="sec-block">
+        <h2 class="sec-title">รายละเอียดสถานที่</h2>
+        <p class="sec-desc" id="placeDesc">
+          อนุสาวรีย์ท้าวสุรนารี (ลานย่าโม) เป็นศูนย์รวมจิตใจของชาวนครราชสีมาและแลนด์มาร์กสำคัญใจกลางเมือง
+          สามารถแวะสักการะขอพร ถ่ายรูปคู่กับลานอนุสาวรีย์และประตูชุมพลที่อยู่ใกล้กันได้ทั้งช่วงกลางวันและยามค่ำคืน
+        </p>
+      </div>
 
-<p class="result-count" id="resultCount"></p>
-<div class="list" id="placeList"></div>
+      <div class="sec-block">
+        <h2 class="sec-title">จุดเด่นและคำแนะนำ</h2>
+        <ul class="highlight-list" id="placeHighlights">
+          <li>แลนด์มาร์กหลักใจกลางเมืองโคราช เดินทางสะดวกและอยู่ใกล้ประตูชุมพล</li>
+          <li>ช่วงเย็นถึงค่ำอากาศสบาย ผู้คนและนักท่องเที่ยวนิยมออกมาเดินเล่นพักผ่อน</li>
+          <li>เหมาะสำหรับเริ่มต้นทริปเที่ยวในเขตตำบลในเมืองก่อนต่อไปยังจุดอื่น ๆ</li>
+        </ul>
+      </div>
+    </div>
+  </article>
 </main>
 
-<footer>TRAVEL GO | ท่องเที่ยวภาคตะวันออกเฉียงเหนือ</footer>
-
-<div class="floating-fav-wrap" id="floatingFavWrap">
-<button type="button" class="floating-fav-btn" id="floatingFavBtn"
-aria-label="รายการโปรด"
-title="ลากย้ายตำแหน่ง หรือกดเพื่อเปิดดูรายการโปรด">
-★<span class="fav-badge" id="favBadge">0</span>
-</button>
-</div>
-
-<div class="confirm-backdrop" id="confirmModal" onclick="handleBackdropClick(event)">
-<div class="confirm-box" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
-<div class="confirm-icon">★</div>
-<h3 class="confirm-title" id="confirmTitle">ดูรายการโปรดหรือไม่?</h3>
-<p class="confirm-desc" id="confirmDesc">คุณบันทึกรายการโปรดไว้ 0 รายการ ต้องการดูรายการโปรดที่หน้าแรกใช่ไหม</p>
-<div class="confirm-actions">
-<button type="button" class="btn-choice btn-yes" onclick="confirmGoFavorites(true)">ใช่</button>
-<button type="button" class="btn-choice btn-no" onclick="confirmGoFavorites(false)">ไม่</button>
-</div>
-</div>
-</div>
+<footer><p>TRAVEL GO | ท่องเที่ยวภาคตะวันออกเฉียงเหนือ</p></footer>
 
 <script>
-const IMAGE_FOLDER = "";
-const HERO_IMAGE = "yamo.jpeg";
-
-function getImageUrl(fileName){
-if(!fileName)return "";
-const cleanFolder=IMAGE_FOLDER.replace(/^\/+|\/+$/g,"");
-return cleanFolder?`${cleanFolder}/${fileName}`:fileName;
-}
-
-const heroEl=document.getElementById("heroSection");
-if(heroEl&&HERO_IMAGE){
-heroEl.style.setProperty("--hero-bg",`url("${getImageUrl(HERO_IMAGE)}")`);
-}
-
 const FAVORITES_KEY = "travelgo_favorites_v1";
+const FAVORITES_META_KEY = "travelgo_favorites_meta_v1";
 
-/* BACK BUTTON */
-function goBack(event){
-if(window.history.length>1){
-event.preventDefault();
-window.history.back();
+const FALLBACK_IMG = "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(`
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="450" viewBox="0 0 800 450">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1d573b"/>
+      <stop offset="100%" stop-color="#3b8d61"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="450" fill="url(#bg)"/>
+  <circle cx="400" cy="180" r="52" fill="#ffe29a" fill-opacity="0.22"/>
+  <path d="M400 140c-20 0-36 16-36 36 0 27 36 60 36 60s36-33 36-60c0-20-16-36-36-36zm0 48a12 12 0 1 1 0-24 12 12 0 0 1 0 24z" fill="#ffe29a"/>
+  <text x="400" y="292" text-anchor="middle" fill="#ffffff" font-family="Prompt, sans-serif" font-size="24" font-weight="600">TRAVEL GO • KORAT</text>
+  <text x="400" y="326" text-anchor="middle" fill="#d9efe1" font-family="Prompt, sans-serif" font-size="15">รออัปเดตรูปภาพสถานที่</text>
+</svg>
+`);
+
+const currentPlace = {
+  no: 1,
+  id: "korat-mueang-1",
+  page: "korat-mueang-1.html",
+  imgBase: "korat-mueang-1",
+  name: "อนุสาวรีย์ท้าวสุรนารี (ย่าโม)",
+  tambon: "ตำบลในเมือง",
+  category: "ท่องเที่ยวแบบครอบครัว • แลนด์มาร์ก",
+  time: "เปิดตลอด 24 ชั่วโมง",
+  map: "https://www.google.com/maps/search/?api=1&query=อนุสาวรีย์ท้าวสุรนารี+นครราชสีมา"
+};
+
+const menuToggle = document.getElementById("menuToggle");
+const mainMenu = document.getElementById("mainMenu");
+
+function toggleMenu() {
+  const isOpen = mainMenu.classList.toggle("show");
+  menuToggle.classList.toggle("active", isOpen);
+  menuToggle.setAttribute("aria-expanded", String(isOpen));
+  menuToggle.setAttribute("aria-label", isOpen ? "ปิดเมนู" : "เปิดเมนู");
 }
+function closeMenu() {
+  mainMenu.classList.remove("show");
+  menuToggle.classList.remove("active");
+  menuToggle.setAttribute("aria-expanded", "false");
+  menuToggle.setAttribute("aria-label", "เปิดเมนู");
 }
-
-/* MENU */
-const menuToggle=document.getElementById("menuToggle");
-const menu=document.getElementById("menu");
-
-menuToggle.addEventListener("click",function(event){
-event.stopPropagation();
-const isOpen=menu.classList.toggle("show");
-menuToggle.setAttribute("aria-expanded",isOpen);
+document.addEventListener("click", e => {
+  if (!mainMenu.contains(e.target) && !menuToggle.contains(e.target)) closeMenu();
+});
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") closeMenu();
 });
 
-document.addEventListener("click",function(event){
-if(!menu.contains(event.target)&&!menuToggle.contains(event.target)){
-menu.classList.remove("show");
-menuToggle.setAttribute("aria-expanded","false");
+function handleImgError(imgEl) {
+  const base = imgEl.dataset.base;
+  const stage = imgEl.dataset.stage || "png";
+  if (!base) {
+    imgEl.onerror = null;
+    imgEl.src = FALLBACK_IMG;
+    return;
+  }
+  if (stage === "png") {
+    imgEl.dataset.stage = "jpg";
+    imgEl.src = `${base}.jpg`;
+    return;
+  }
+  if (stage === "jpg") {
+    imgEl.dataset.stage = "webp";
+    imgEl.src = `${base}.webp`;
+    return;
+  }
+  imgEl.onerror = null;
+  imgEl.src = FALLBACK_IMG;
 }
+
+function getFavIds() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FAVORITES_KEY) || "[]");
+    return Array.isArray(raw) ? raw.filter(id => typeof id === "string" && id.trim()) : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function getFavMeta() {
+  try {
+    const raw = JSON.parse(localStorage.getItem(FAVORITES_META_KEY) || "{}");
+    return raw && typeof raw === "object" ? raw : {};
+  } catch (e) {
+    return {};
+  }
+}
+
+function syncFavButton() {
+  const isSaved = getFavIds().includes(currentPlace.id);
+  const btn = document.getElementById("detailFavBtn");
+  const star = document.getElementById("detailFavStar");
+  const text = document.getElementById("detailFavText");
+  if (!btn) return;
+  btn.classList.toggle("saved", isSaved);
+  btn.setAttribute("aria-pressed", String(isSaved));
+  if (star) star.textContent = isSaved ? "★" : "☆";
+  if (text) text.textContent = isSaved ? "บันทึกในรายการโปรดแล้ว" : "บันทึกเป็นรายการโปรด";
+}
+
+function togglePlaceFavorite() {
+  const ids = getFavIds();
+  const meta = getFavMeta();
+  const idx = ids.indexOf(currentPlace.id);
+  if (idx > -1) {
+    ids.splice(idx, 1);
+    delete meta[currentPlace.id];
+  } else {
+    ids.push(currentPlace.id);
+    meta[currentPlace.id] = {
+      id: currentPlace.id,
+      title: currentPlace.name,
+      province: "นครราชสีมา",
+      district: "อำเภอเมืองนครราชสีมา",
+      category: currentPlace.category,
+      href: currentPlace.page
+    };
+  }
+  localStorage.setItem(FAVORITES_KEY, JSON.stringify(ids));
+  localStorage.setItem(FAVORITES_META_KEY, JSON.stringify(meta));
+  if (window.TravelGoFav && typeof window.TravelGoFav.refreshBadge === "function") {
+    window.TravelGoFav.refreshBadge(true);
+  }
+  window.dispatchEvent(new CustomEvent("travelgo:favorites-updated", { detail: { ids, meta } }));
+  syncFavButton();
+}
+
+window.addEventListener("storage", e => {
+  if (e.key === FAVORITES_KEY || e.key === FAVORITES_META_KEY) {
+    syncFavButton();
+  }
 });
+window.addEventListener("travelgo:favorites-updated", syncFavButton);
 
-menu.querySelectorAll("a").forEach(link=>{
-link.addEventListener("click",function(){
-menu.classList.remove("show");
-menuToggle.setAttribute("aria-expanded","false");
-});
-});
-
-/* PLACES */
-const places = [
-{
-id:"yamo",
-name:"อนุสาวรีย์ท้าวสุรนารี (ลานย่าโม)",
-category:"ประวัติศาสตร์",
-description:"สถานที่สำคัญและเป็นสัญลักษณ์ที่รู้จักกันดีของจังหวัดนครราชสีมา",
-location:"ถนนราชดำเนิน ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"yamo.jpeg",
-href:"korat-mueang-1-1.html"
-},
-{
-id:"pratu-chumphon",
-name:"ประตูชุมพล",
-category:"ประวัติศาสตร์",
-description:"ประตูเมืองเก่าที่เป็นส่วนหนึ่งของเอกลักษณ์เมืองนครราชสีมา",
-location:"ถนนราชดำเนิน เขตเมืองเก่า ต.ในเมือง",
-image:"gate.jpeg",
-href:"korat-mueang-1-2.html"
-},
-{
-id:"wat-phra-narai",
-name:"วัดพระนารายณ์มหาราช วรมหาวิหาร",
-category:"วัด",
-description:"วัดสำคัญแห่งหนึ่งในเขตตัวเมืองนครราชสีมา",
-location:"ถนนจอมพล ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"narai.jpeg",
-href:"korat-mueang-1-3.html"
-},
-{
-id:"wat-phayap",
-name:"วัดพายัพ พระอารามหลวง",
-category:"วัด",
-description:"ศาสนสถานสำคัญที่ตั้งอยู่ในเขตเมืองนครราชสีมา",
-location:"ถนนบัวรอง ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"payap.jpeg",
-href:"korat-mueang-1-4.html"
-},
-{
-id:"wat-sutthachinda",
-name:"วัดสุทธจินดาวรวิหาร",
-category:"วัด",
-description:"วัดที่ตั้งอยู่บริเวณถนนราชดำเนิน ใกล้ใจกลางเมือง",
-location:"ถนนราชดำเนิน ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"suttha.jpeg",
-href:"korat-mueang-1-5.html"
-},
-{
-id:"wat-bueng",
-name:"วัดบึง พระอารามหลวง",
-category:"วัด",
-description:"ศาสนสถานที่ตั้งอยู่ในเขตตัวเมืองนครราชสีมา",
-location:"ถนนสรรพสิทธิ์ ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"bueng.jpeg",
-href:"korat-mueang-1-6.html"
-},
-{
-id:"wat-sala-loi",
-name:"วัดศาลาลอย",
-category:"วัด",
-description:"วัดที่เป็นที่รู้จักแห่งหนึ่งของจังหวัดนครราชสีมา",
-location:"ถนนท้าวสุระ ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"salaloi.jpeg",
-href:"korat-mueang-1-7.html"
-},
-{
-id:"city-pillar-korat",
-name:"ศาลหลักเมืองนครราชสีมา",
-category:"ประวัติศาสตร์",
-description:"สถานที่สำคัญที่เกี่ยวข้องกับประวัติศาสตร์และความเชื่อของเมือง",
-location:"ถนนหลักเมือง ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"pillar.jpeg",
-href:"korat-mueang-1-8.html"
-},
-{
-id:"korat-art-museum",
-name:"หอศิลป์โคราช (Korat Art Museum)",
-category:"ศิลปะ",
-description:"พื้นที่จัดแสดงผลงานศิลปะในจังหวัดนครราชสีมา",
-location:"ถนนราชดำเนิน ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"art.jpeg",
-href:"korat-mueang-1-9.html"
-},
-{
-id:"korat-city-museum",
-name:"พิพิธภัณฑ์เมืองนครราชสีมา",
-category:"พิพิธภัณฑ์",
-description:"แหล่งเรียนรู้เกี่ยวกับเรื่องราวและประวัติความเป็นมาของเมือง",
-location:"ถนนจอมพล ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"museum.jpeg",
-href:"korat-mueang-1-10.html"
-},
-{
-id:"suan-suranaree",
-name:"สวนสุรนารี",
-category:"สวน",
-description:"พื้นที่สีเขียวสำหรับพักผ่อนหย่อนใจในเขตตัวเมือง",
-location:"ถนนสุรนารี ต.ในเมือง อ.เมืองนครราชสีมา",
-image:"park.jpeg",
-href:"korat-mueang-1-11.html"
-},
-{
-id:"old-market-korat",
-name:"ตลาดเก่า 100 ปี ย่านเมืองเก่าโคราช",
-category:"ตลาด",
-description:"ย่านชุมชนเก่าที่สะท้อนบรรยากาศของเมืองนครราชสีมา",
-location:"ย่านชุมชนเก่าใจกลางเมือง ต.ในเมือง",
-image:"market.jpeg",
-href:"korat-mueang-1-12.html"
-}
-];
-
-function getFavorites(){
-try{
-const saved=JSON.parse(localStorage.getItem(FAVORITES_KEY)||"[]");
-return Array.isArray(saved)?saved:[];
-}catch(e){return []}
-}
-
-function saveFavorites(ids){
-localStorage.setItem(FAVORITES_KEY,JSON.stringify(ids));
-}
-
-function updateBadge(animate=false){
-const count=getFavorites().length;
-const badge=document.getElementById("favBadge");
-const btn=document.getElementById("floatingFavBtn");
-badge.textContent=count;
-if(animate&&btn){
-btn.classList.remove("pop");
-void btn.offsetWidth;
-btn.classList.add("pop");
-}
-}
-
-function toggleFavorite(id){
-const favs=getFavorites();
-const index=favs.indexOf(id);
-if(index>-1)favs.splice(index,1);
-else favs.push(id);
-saveFavorites(favs);
-updateBadge(true);
-searchPlace();
-}
-
-function openConfirmModal(){
-const count=getFavorites().length;
-document.getElementById("confirmDesc").textContent=
-`คุณบันทึกรายการโปรดไว้ ${count} รายการ ต้องการดูรายการโปรดที่หน้าแรกใช่ไหม`;
-document.getElementById("confirmModal").classList.add("show");
-}
-
-function confirmGoFavorites(go){
-document.getElementById("confirmModal").classList.remove("show");
-if(go)window.location.href="index.html#favorites";
-}
-
-function handleBackdropClick(e){
-if(e.target.id==="confirmModal")confirmGoFavorites(false);
-}
-
-function showPlaces(data){
-const list=document.getElementById("placeList");
-const favs=getFavorites();
-document.getElementById("resultCount").textContent=
-`พบสถานที่ ${data.length} แห่ง`;
-
-if(!data.length){
-list.innerHTML='<div class="empty">ไม่พบสถานที่ท่องเที่ยวที่ค้นหา</div>';
-return;
-}
-
-list.innerHTML=data.map(item=>{
-const number=places.indexOf(item)+1;
-const saved=favs.includes(item.id);
-const imgUrl=getImageUrl(item.image);
-return `
-<article class="place-card">
-<div class="place-image">
-<img src="${imgUrl}" alt="${item.name}"
-loading="lazy"
-onerror="this.closest('.place-image').classList.add('image-error');this.remove();">
-<span class="place-number">สถานที่ ${number}</span>
-<button type="button"
-class="star-btn ${saved?'saved':''}"
-aria-label="${saved?'นำออกจาก':'บันทึก'}รายการโปรด ${item.name}"
-title="${saved?'นำออกจากรายการโปรด':'บันทึกรายการโปรด'}"
-onclick="toggleFavorite('${item.id}')">
-${saved?'★':'☆'}
-</button>
-</div>
-<div class="place-content">
-<span class="category">${item.category}</span>
-<h3 class="place-title">${number}. ${item.name}</h3>
-<p class="place-desc">${item.description}</p>
-<p class="place-sub">📍 ${item.location}</p>
-<a class="btn-open" href="${item.href}">ดูรายละเอียด →</a>
-</div>
-</article>
-`;
-}).join("");
-}
-
-function searchPlace(){
-const keyword=document.getElementById("search").value.trim().toLowerCase();
-const category=document.getElementById("categoryFilter").value;
-const sort=document.getElementById("sortFilter").value;
-
-let result=places.filter(item=>{
-const matchesKeyword=
-item.name.toLowerCase().includes(keyword)||
-item.location.toLowerCase().includes(keyword)||
-item.description.toLowerCase().includes(keyword);
-const matchesCategory=category==="all"||item.category===category;
-return matchesKeyword&&matchesCategory;
-});
-
-if(sort==="az")result.sort((a,b)=>a.name.localeCompare(b.name,"th"));
-if(sort==="za")result.sort((a,b)=>b.name.localeCompare(a.name,"th"));
-
-showPlaces(result);
-}
-
-/* DRAGGABLE FAVORITE BUTTON */
-(function initDraggableFloatingIcon(){
-const wrap=document.getElementById("floatingFavWrap");
-const btn=document.getElementById("floatingFavBtn");
-let isDown=false;
-let moved=false;
-let startX=0,startY=0,originLeft=0,originTop=0;
-
-function onDown(e){
-if(e.button!==undefined&&e.button!==0)return;
-isDown=true;
-moved=false;
-const rect=wrap.getBoundingClientRect();
-startX=e.clientX;
-startY=e.clientY;
-originLeft=rect.left;
-originTop=rect.top;
-wrap.style.left=rect.left+"px";
-wrap.style.top=rect.top+"px";
-wrap.style.right="auto";
-wrap.style.bottom="auto";
-btn.setPointerCapture(e.pointerId);
-}
-
-function onMove(e){
-if(!isDown)return;
-const dx=e.clientX-startX;
-const dy=e.clientY-startY;
-if(Math.hypot(dx,dy)>6)moved=true;
-if(!moved)return;
-
-const maxX=Math.max(8,window.innerWidth-wrap.offsetWidth-8);
-const maxY=Math.max(8,window.innerHeight-wrap.offsetHeight-8);
-wrap.style.left=Math.min(maxX,Math.max(8,originLeft+dx))+"px";
-wrap.style.top=Math.min(maxY,Math.max(8,originTop+dy))+"px";
-}
-
-function onUp(e){
-if(!isDown)return;
-isDown=false;
-if(btn.hasPointerCapture(e.pointerId))btn.releasePointerCapture(e.pointerId);
-if(!moved)openConfirmModal();
-}
-
-btn.addEventListener("pointerdown",onDown);
-btn.addEventListener("pointermove",onMove);
-btn.addEventListener("pointerup",onUp);
-btn.addEventListener("pointercancel",()=>{isDown=false});
-})();
-
-updateBadge();
-showPlaces(places);
+syncFavButton();
 </script>
-
 </body>
 </html>
